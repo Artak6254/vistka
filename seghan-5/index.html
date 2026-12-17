@@ -72,6 +72,15 @@
   footer .city{letter-spacing:.6em;font-size:15px;padding-left:.6em}
   footer .note{font-family:'Noto Serif Armenian',serif;font-weight:300;color:var(--muted);font-size:15px;line-height:1.8;margin:26px auto 0;max-width:380px}
   footer .script{font-size:40px;margin-top:22px}
+
+  .table-box{text-align:center;margin:10px auto 34px;padding:26px 20px 22px;max-width:300px;
+    border:1px solid var(--line);position:relative}
+  .table-box::before,.table-box::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--rose)}
+  .table-box::before{top:-5px;left:-5px;border-right:none;border-bottom:none}
+  .table-box::after{bottom:-5px;right:-5px;border-left:none;border-top:none}
+  .table-box .lbl{font-family:'Noto Serif Armenian',serif;font-weight:300;letter-spacing:.3em;font-size:13px;color:var(--gold);text-transform:uppercase}
+  .table-box .tnum{font-size:72px;font-weight:300;color:var(--rose);line-height:1.1;margin-top:6px}
+  .table-box .en{font-style:italic;color:var(--muted);font-size:16px}
 </style>
 </head>
 <body>
@@ -101,12 +110,7 @@
   <div class="section-title reveal">Օրվա ծրագիրը</div>
 
   <section class="timeline">
-    <div class="event reveal">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
-      <h3>ՀԱՐՍԻ ՏՈՒՆ</h3><br>
-      <span class="place">Estet Bride House</span>
-      <span class="time">12:00</span>
-    </div>
+    
     <div class="event reveal">
       <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><rect x="10" y="14" width="4" height="6"/></svg></div>
       <h3>ՓԵՍԱՅԻ ՏՈՒՆ</h3><br>
@@ -128,6 +132,12 @@
     </div>
   </section>
 
+  <section class="table-box reveal">
+    <div class="lbl">Ձեր սեղանը</div>
+    <div class="tnum">№ <span id="tableNum">5</span></div>
+    <div class="en">Your table</div>
+  </section>
+
   <footer class="reveal">
     <div class="rule"><div class="city">YEREVAN</div></div>
     <p class="note">Սիրով հրավիրում ենք Ձեզ կիսելու մեզ հետ մեր կյանքի ամենագեղեցիկ օրը։</p>
@@ -136,6 +146,12 @@
 </main>
 
 <script>
+  // table number: ?table=N in the link overrides the built-in number (1–10)
+  (function(){
+    const p = parseInt(new URLSearchParams(location.search).get('table'),10);
+    if(p>=1 && p<=10) document.getElementById('tableNum').textContent = p;
+  })();
+
   // countdown to 26 Dec 2026, 12:00 Yerevan time (UTC+4)
   const target = new Date('2026-12-26T12:00:00+04:00').getTime();
   const pad = n => String(n).padStart(2,'0');
